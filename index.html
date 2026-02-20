@@ -1,0 +1,668 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Project Application Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-light: #dbeafe;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --light: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: #f8f9fa;
+            min-height: 100vh;
+            padding: 10px;
+            display: block;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding-top: 10px;
+            padding-bottom: 30px;
+        }
+
+        .form-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            width: 100%;
+        }
+
+        .form-header {
+            background: var(--primary);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .form-header h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+            word-break: break-word;
+        }
+
+        .form-header p {
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-content {
+            padding: clamp(20px, 5vw, 40px);
+            width: 100%;
+        }
+
+        .form-section {
+            margin-bottom: clamp(20px, 4vw, 32px);
+            width: 100%;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: clamp(1.1rem, 3vw, 1.25rem);
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .section-title i {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+        }
+
+        .required::after {
+            content: "*";
+            color: var(--danger);
+            margin-left: 4px;
+        }
+
+        .form-group {
+            margin-bottom: clamp(18px, 4vw, 25px);
+            width: 100%;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .form-hint {
+            color: var(--secondary);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: clamp(12px, 3vw, 16px);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            transition: all 0.3s ease;
+            background: var(--light);
+            -webkit-appearance: none;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background: white;
+        }
+
+        textarea.form-control {
+            min-height: clamp(100px, 20vw, 140px);
+            resize: vertical;
+        }
+
+        .category-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: clamp(10px, 3vw, 16px);
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .category-option {
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: clamp(15px, 4vw, 24px) clamp(12px, 3vw, 20px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--light);
+            text-align: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .category-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .category-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .category-icon {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 10px;
+            height: clamp(45px, 10vw, 60px);
+            width: clamp(45px, 10vw, 60px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+        }
+
+        .category-name {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 5px;
+            word-break: break-word;
+        }
+
+        .category-type {
+            color: var(--secondary);
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            font-weight: 500;
+        }
+
+        .budget-options,
+        .contact-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: clamp(8px, 2vw, 12px);
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .budget-option,
+        .contact-option {
+            padding: clamp(12px, 3vw, 18px) clamp(8px, 2vw, 12px);
+            text-align: center;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--light);
+            font-weight: 500;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            width: 100%;
+        }
+
+        .budget-option:hover,
+        .contact-option:hover {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .budget-option.selected,
+        .contact-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: clamp(14px, 4vw, 18px);
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            -webkit-appearance: none;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .optional {
+            opacity: 0.85;
+        }
+
+        .optional .form-control {
+            background: #f1f5f9;
+        }
+
+        .optional .form-control:focus {
+            background: white;
+        }
+
+        .error {
+            color: var(--danger);
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            margin-top: 6px;
+            display: none;
+            padding-left: 4px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(59, 130, 246, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .category-options {
+                grid-template-columns: 1fr;
+            }
+            .budget-options,
+            .contact-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>Project Application Form</h1>
+                <p>Submit your project requirements and we'll match you with the perfect team</p>
+            </div>
+
+            <form id="projectForm" class="form-content">
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-user"></i>
+                        <span class="required">Full Name / Company Name</span>
+                    </div>
+                    <div class="form-hint">Enter your full name or company name</div>
+                    <div class="form-group">
+                        <input type="text" id="fullName" class="form-control" placeholder="John Smith or ABC Company" required>
+                        <div class="error" id="fullNameError">Please enter your name or company name</div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-envelope"></i>
+                        <span class="required">Email</span>
+                    </div>
+                    <div class="form-hint">Enter your email so we can contact you</div>
+                    <div class="form-group">
+                        <input type="email" id="email" class="form-control" placeholder="example@domain.com" required>
+                        <div class="error" id="emailError">Please enter a valid email address</div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-project-diagram"></i>
+                        <span class="required">Project Type</span>
+                    </div>
+                    <div class="form-hint">Select the specific service you need</div>
+                    <div class="category-options" id="projectTypeOptions">
+                        <div class="category-option" data-value="Product Promo Video">
+                            <div class="category-icon">
+                                <i class="fas fa-film"></i>
+                            </div>
+                            <div class="category-name">Product Promo Video</div>
+                            <div class="category-type">Video Production</div>
+                        </div>
+
+                        <div class="category-option" data-value="Advertising Video">
+                            <div class="category-icon">
+                                <i class="fas fa-tv"></i>
+                            </div>
+                            <div class="category-name">Advertising Video</div>
+                            <div class="category-type">Video Production</div>
+                        </div>
+
+                        <div class="category-option" data-value="Explainer Animation">
+                            <div class="category-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="category-name">Explainer Animation</div>
+                            <div class="category-type">Video Production</div>
+                        </div>
+
+                        <div class="category-option" data-value="YouTube Editing">
+                            <div class="category-icon">
+                                <i class="fab fa-youtube"></i>
+                            </div>
+                            <div class="category-name">YouTube Editing</div>
+                            <div class="category-type">Video Production</div>
+                        </div>
+
+                        <div class="category-option" data-value="Logo">
+                            <div class="category-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <div class="category-name">Logo</div>
+                            <div class="category-type">Brand Visual</div>
+                        </div>
+
+                        <div class="category-option" data-value="Brand Visual System">
+                            <div class="category-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <div class="category-name">Brand Visual System</div>
+                            <div class="category-type">Brand Visual</div>
+                        </div>
+
+                        <div class="category-option" data-value="Packaging Design">
+                            <div class="category-icon">
+                                <i class="fas fa-box-open"></i>
+                            </div>
+                            <div class="category-name">Packaging Design</div>
+                            <div class="category-type">Brand Visual</div>
+                        </div>
+
+                        <div class="category-option" data-value="Landing Page Visual">
+                            <div class="category-icon">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <div class="category-name">Landing Page Visual</div>
+                            <div class="category-type">Brand Visual</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="projectType" required>
+                    <div class="error" id="projectTypeError">Please select a project type</div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="required">Project Description</span>
+                    </div>
+                    <div class="form-hint">Briefly describe what you want us to help with</div>
+                    <div class="form-group">
+                        <textarea id="projectDescription" class="form-control" placeholder="Please describe your project requirements, goals, and any specific details..." required></textarea>
+                        <div class="error" id="descriptionError">Please provide a project description</div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span class="required">Budget Range (USD)</span>
+                    </div>
+                    <div class="form-hint">Select your project budget range</div>
+                    <div class="budget-options" id="budgetOptions">
+                        <div class="budget-option" data-value="<$300">&lt;$300</div>
+                        <div class="budget-option" data-value="$301–$800">$301–$800</div>
+                        <div class="budget-option" data-value="$801–$2000">$801–$2,000</div>
+                        <div class="budget-option" data-value="$2001–$5000">$2,001–$5,000</div>
+                        <div class="budget-option" data-value="$5000+">$5,000+</div>
+                    </div>
+                    <input type="hidden" id="budget" required>
+                    <div class="error" id="budgetError">Please select a budget range</div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">
+                        <i class="fas fa-phone-alt"></i>
+                        <span class="required">Preferred Contact Method</span>
+                    </div>
+                    <div class="form-hint">How should we contact you?</div>
+                    <div class="contact-options" id="contactOptions">
+                        <div class="contact-option" data-value="Email">Email</div>
+                        <div class="contact-option" data-value="WhatsApp">WhatsApp</div>
+                        <div class="contact-option" data-value="Zoom">Zoom</div>
+                        <div class="contact-option" data-value="Skype">Skype</div>
+                    </div>
+                    <input type="hidden" id="contactMethod" required>
+                    <div class="error" id="contactError">Please select a contact method</div>
+                </div>
+
+                <div class="form-section optional">
+                    <div class="section-title">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Additional Information (Optional)</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Deadline</label>
+                        <div class="form-hint">Please enter date (YYYY-MM-DD, e.g. 2026-03-15)</div>
+                        <input type="text" id="deadline" class="form-control" placeholder="2026-03-15">
+                        <div class="error" id="deadlineError">Please use format YYYY-MM-DD and not earlier than today</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Additional Notes</label>
+                        <div class="form-hint">Any extra details or special requests?</div>
+                        <textarea id="additionalNotes" class="form-control" placeholder="Please provide any additional information that might help us understand your needs..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Submit Request
+                </button>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Submitting your request...</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function getTodayString() {
+            return new Date().toISOString().split('T')[0];
+        }
+        const TODAY = getTodayString();
+
+        const projectTypeOptions = document.querySelectorAll('#projectTypeOptions .category-option');
+        const projectTypeInput = document.getElementById('projectType');
+        
+        projectTypeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                projectTypeOptions.forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                projectTypeInput.value = option.dataset.value;
+                document.getElementById('projectTypeError').style.display = 'none';
+            });
+        });
+
+        const budgetOptions = document.querySelectorAll('#budgetOptions .budget-option');
+        const budgetInput = document.getElementById('budget');
+        
+        budgetOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                budgetOptions.forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                budgetInput.value = option.dataset.value;
+                document.getElementById('budgetError').style.display = 'none';
+            });
+        });
+
+        const contactOptions = document.querySelectorAll('#contactOptions .contact-option');
+        const contactInput = document.getElementById('contactMethod');
+        
+        contactOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                contactOptions.forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                contactInput.value = option.dataset.value;
+                document.getElementById('contactError').style.display = 'none';
+            });
+        });
+
+        const form = document.getElementById('projectForm');
+        const requiredFields = ['fullName', 'email', 'projectType', 'projectDescription', 'budget', 'contactMethod'];
+        
+        function validateField(fieldId) {
+            const element = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + 'Error');
+            
+            if (!element) return true;
+            
+            let isValid = true;
+            let value = element.value.trim();
+            
+            switch(fieldId) {
+                case 'email':
+                    isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+                    break;
+                case 'deadline':
+                    if (value === '') {
+                        isValid = true;
+                    } else {
+                        const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+                        const validFormat = dateRegex.test(value);
+                        const notPast = value >= TODAY;
+                        isValid = validFormat && notPast;
+                    }
+                    break;
+                default:
+                    isValid = value !== '';
+            }
+            
+            if (!isValid) {
+                errorElement.style.display = 'block';
+                element.style.borderColor = 'var(--danger)';
+            } else {
+                errorElement.style.display = 'none';
+                element.style.borderColor = '';
+            }
+            
+            return isValid;
+        }
+
+        document.getElementById('fullName').addEventListener('blur', () => validateField('fullName'));
+        document.getElementById('email').addEventListener('blur', () => validateField('email'));
+        document.getElementById('projectDescription').addEventListener('blur', () => validateField('projectDescription'));
+        document.getElementById('deadline').addEventListener('blur', () => validateField('deadline'));
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            requiredFields.forEach(fieldId => {
+                if (!validateField(fieldId)) {
+                    isValid = false;
+                }
+            });
+            
+            validateField('deadline');
+            
+            if (!isValid) {
+                const firstError = document.querySelector('.error[style*="display: block"]');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                projectType: projectTypeInput.value,
+                projectDescription: document.getElementById('projectDescription').value.trim(),
+                budget: budgetInput.value,
+                contactMethod: contactInput.value,
+                deadline: document.getElementById('deadline').value || null,
+                additionalNotes: document.getElementById('additionalNotes').value.trim() || null
+            };
+            
+            document.getElementById('loading').style.display = 'block';
+            document.querySelector('.submit-btn').disabled = true;
+            
+            try {
+                const response = await fetch('https://889-8hc.pages.dev/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    window.location.href = 'success.html';
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                alert('There was an error submitting your request. Please try again.');
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+                document.querySelector('.submit-btn').disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
